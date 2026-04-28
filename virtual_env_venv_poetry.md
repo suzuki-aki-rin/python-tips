@@ -16,6 +16,4 @@ python3 -c "import gi; print(gi.__file__)"
 # maybe /usr/lib/python3/dist-packages/gi
 # make link like this
 ln -s /usr/lib/python3/dist-packages/gi ./venv/lib/python3.14/site-packages/gi
-# if one line,
-ln -s ${$(python3 -c 'import gi; print(gi.__file__)')%/*} $(python3 -c "import site; print(site.getsitepackages()[0])")/gi
 ```
