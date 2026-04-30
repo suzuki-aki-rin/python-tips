@@ -111,56 +111,13 @@ def on_change(self, var, index, mode):
 ```
 
 ## Set color to Text widget according to theme. (ttkbootstrap)
-
-I must set theme color manually to Text widget because it is not ttk but tk object.
+Non-ttkboostrap widget like Tk.Text does not need any codes to change their color(if using theme color).
+Same as ttkbootstrap. use ttkbootstrap.Style().theme_use(theme_name).
 
 ```python
+import ttkbootstrap as tb
+...
 
-def update_theme(self):
-    colors = tb.Style().colors
-
-    # ── widget base colors ─────────────────────────
-    self.text.configure(
-        background=colors.inputbg,
-        foreground=colors.inputfg,
-        insertbackground=colors.inputfg,
-        selectbackground=colors.selectbg,
-        selectforeground=colors.selectfg,
-    )
-
-    # ── tag colors must be re-applied too ──────────
-    self.text.tag_configure("important", foreground=colors.primary)
-    self.text.tag_configure("warning",   foreground=colors.warning)
-    self.text.tag_configure("danger",    foreground=colors.danger)
-    self.text.tag_configure("success",   foreground=colors.success)
-    self.text.tag_configure("muted",     foreground=colors.secondary)
-
-def _on_theme_change(self, *args):
-    tb.Style().theme_use(self.theme_var.get())
-    self.content.update_theme()     
-
-
-
-## should use register() if number of tk widgets increase
-class App(tb.Window):
-    def __init__(self):
-        super().__init__(themename="flatly")
-        self.themeable_frames = []              # ← registry
-        self._build()
-
-    def register(self, frame):
-        self.themeable_frames.append(frame)     # frames register themselves
-
-    def _on_theme_change(self, *args):
-        tb.Style().theme_use(self.theme_var.get())
-        for frame in self.themeable_frames:
-            frame.update_theme()                # ← one loop, all frames updated
-
-
-class ContentFrame(tb.Frame):
-    def __init__(self, parent, app, **kwargs):
-        super().__init__(parent, **kwargs)
-        self.app = app
-        app.register(self)                      # ← self-registers on creation
-        self._build()
+tb.Style().theme_use(theme_name)
 ```
+
