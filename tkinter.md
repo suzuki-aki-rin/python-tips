@@ -1,5 +1,22 @@
 # Tkinter tips
 
+## Do not undo text from initial file load
+An example: cannot undo text from inital file load but
+            can undo text from non-initial file load
+```python
+### if needed, separates initial from non-initial load
+### In most case, all loads should have edit_reset() and edit_modified(False).
+
+def load_file(self, filepath, initial=False):
+    with open(filepath, "r") as f:
+        content = f.read()
+    self.text.delete("1.0", "end")
+    self.text.insert("1.0", content)
+    if initial:
+        self.text.edit_reset()               # reset all undo history
+        self.text.edit_modified(False)       # treat as unmodified baseline
+```
+
 ## Get values via StringVar/IntVar to watch data I care about
 
 - Not watching the entire widget.
